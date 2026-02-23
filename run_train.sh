@@ -1,0 +1,16 @@
+python -m scripts.train_bev_supervised \
+  --data_root /home/dion/ssd2/e2esdf/dataset_30gb_A \
+  --out_dir /home/dion/ssd2/e2esdf/runs/bev_occ_A_half_vox01 \
+  --ckpt_root /home/dion/ssd2/e2esdf \
+  --train_scene_max 89 --val_scene_min 90 --val_scene_max 99 \
+  --epochs 30 --batch_size 12 --lr 5e-4 --num_workers 12 \
+  --bev_half_extent 6.0 --bev_res 0.2 --max_points_per_pillar 64 \
+  --add_voxel --voxel_k 4 --inside_thr 0.5 \
+  --context_xy_cells 3 --cube_size_xy 1.0 --cube_size_z 1.0 \
+  --pillar_in_dim 13 \
+  --use_pos_enc --pos_dim 32 \
+  --amp \
+  --auto_weight --auto_mode sqrt_neg_over_pos --auto_clamp 1,20 \
+  --fp_warmup_epochs 1 \
+  --lambda_fp 1.0 --fp_gamma 2.0 --fp_margin 0.10 \
+  --lambda_dice 0.2
